@@ -108,4 +108,27 @@
 	html {
 		@apply font-sans;
 	}
+	/* One scrollbar style for the site (docs/ui-consistency.md, rule 5): thin, rounded, no track. */
+	* {
+		scrollbar-width: thin;
+		scrollbar-color: rgb(23 43 42 / 22%) transparent;
+	}
+	::-webkit-scrollbar {
+		width: 8px;
+		height: 8px;
+	}
+	::-webkit-scrollbar-track {
+		background: transparent;
+	}
+	::-webkit-scrollbar-thumb {
+		border: 2px solid transparent;
+		border-radius: 999px;
+		background: rgb(23 43 42 / 22%) padding-box;
+	}
+	::-webkit-scrollbar-thumb:hover {
+		background: rgb(23 43 42 / 38%) padding-box;
+	}
+	::-webkit-scrollbar-corner {
+		background: transparent;
+	}
 }

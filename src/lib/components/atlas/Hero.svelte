@@ -11,6 +11,7 @@
 		type Relationship
 	} from '#lib/atlas-data.js';
 	import AtlasMap from './AtlasMap.svelte';
+	import FlowField from './FlowField.svelte';
 
 	/**
 	 * The landing hero: the model architecture, large and unframed, fitted to the window.
@@ -33,6 +34,15 @@
 	const activeEdges = $derived(active ? links.map((r) => r.id) : described.map((r) => r.id));
 
 	const nameOf = (id: ModelId) => findModel(id)?.name ?? id;
+
+	// Leaving a node clears the preview after a short grace, so crossing from one node to
+	// the next (or a hair outside a hit area) never flickers back to the intro.
+	let leaveTimer: ReturnType<typeof setTimeout> | undefined;
+	function onpreview(id: ModelId | null) {
+		clearTimeout(leaveTimer);
+		if (id) preview = id;
+		else leaveTimer = setTimeout(() => (preview = null), 140);
+	}
 
 	/** "Energy prices (OPEN-GEM, FORECAST-Sites / ITOM)": one entry per variable. */
 	function summarise(list: Relationship[], side: 'from' | 'to') {
@@ -103,19 +113,23 @@
 		</p>
 	</div>
 
-	<AtlasMap
-		class="hero-map"
-		label="MIC3 model architecture. Select a model to see its exchanges."
-		{focus}
-		{activeEdges}
-		variables
-		{selected}
-		onselect={(id) => {
-			selected = id as ModelId | null;
-			preview = null;
-		}}
-		onpreview={(id) => (preview = id as ModelId | null)}
-	/>
+	<div class="map-stage">
+		<FlowField {activeEdges} />
+		<AtlasMap
+			class="hero-map"
+			label="MIC3 model architecture. Select a model to see its exchanges."
+			{focus}
+			{activeEdges}
+			variables
+			{selected}
+			onselect={(id) => {
+				selected = id as ModelId | null;
+				clearTimeout(leaveTimer);
+				preview = null;
+			}}
+			onpreview={(id) => onpreview(id as ModelId | null)}
+		/>
+	</div>
 </section>
 
 <style>
@@ -204,11 +218,24 @@
 	.panel a {
 		margin-top: 4px;
 	}
-	.hero :global(.hero-map) {
+	/* The flow canvas and the SVG map share one box, so particles ride the drawn curves. */
+	.map-stage {
+		position: relative;
 		flex: 1 1 0;
 		min-height: 0;
 		display: flex;
-		margin: clamp(8px, 2vh, 24px) 0 0;
+		margin-top: clamp(8px, 2vh, 24px);
+	}
+	.map-stage :global(.hero-map) {
+		position: relative;
+		z-index: 1;
+	}
+	.hero :global(.hero-map) {
+		flex: 1 1 0;
+		min-width: 0;
+		min-height: 0;
+		display: flex;
+		margin: 0;
 	}
 	/* Scales to fit the leftover height (the viewBox keeps its aspect, centred). */
 	.hero :global(.hero-map svg) {
@@ -223,6 +250,18 @@
 		.hero-head {
 			grid-template-columns: 1fr;
 			gap: 16px;
+		}
+		/* The flow canvas and the SVG map share one box, so particles ride the drawn curves. */
+		.map-stage {
+			position: relative;
+			flex: 1 1 0;
+			min-height: 0;
+			display: flex;
+			margin-top: clamp(8px, 2vh, 24px);
+		}
+		.map-stage :global(.hero-map) {
+			position: relative;
+			z-index: 1;
 		}
 		.hero :global(.hero-map) {
 			flex: none;

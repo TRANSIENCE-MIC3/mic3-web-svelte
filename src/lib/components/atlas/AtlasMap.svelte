@@ -106,6 +106,43 @@
 		};
 	};
 
+	/**
+	 * Hit area for a node: wide enough for its longer label line, tall enough for the
+	 * mark and both lines. Sized from the text so neighbouring nodes never overlap.
+	 */
+	function hitBox(name: string, sub: string, x: number, y: number, above: boolean) {
+		// Calibrated on the rendered labels: ~10.5 units/char (name), ~6.8 (subtitle).
+		const text = Math.max(name.length * 10.5, sub.length * 6.8);
+		const w = Math.max(120, text + 24);
+		const box = above ? { y: y - 70, h: 98 } : { y: y - 28, h: 100 };
+		return { ...box, x: x - w / 2, w, cx: x, text };
+	}
+
+	/** All hit areas, with overlaps split at the midpoint between the two nodes. */
+	const hits = $derived.by(() => {
+		const boxes = new Map(
+			nodes.map((n) => {
+				const p = positions[n.id];
+				return [n.id, hitBox(n.name, n.sub, p.x, p.y, p.label === 'above')] as const;
+			})
+		);
+		const list = [...boxes.entries()];
+		for (const [a, A] of list) {
+			for (const [b, B] of list) {
+				if (a === b || positions[a].x >= positions[b].x) continue;
+				const overlapY = A.y < B.y + B.h && B.y < A.y + A.h;
+				if (!overlapY || A.x + A.w <= B.x) continue;
+				// Split between the two labels' text edges, so each label stays in its own area.
+				const mid = (A.cx + A.text / 2 + (B.cx - B.text / 2)) / 2;
+				A.w = Math.max(0, mid - A.x);
+				const right = B.x + B.w;
+				B.x = mid;
+				B.w = right - mid;
+			}
+		}
+		return boxes;
+	});
+
 	const nameOf = (id: NodeId) =>
 		id === 'result' ? 'Result' : (models.find((m) => m.id === id)?.name ?? id);
 
@@ -189,7 +226,10 @@
 				{@const state = states[n.id]}
 				{@const above = p.label === 'above'}
 				{@const cls = `map-node ${focused(n.id) ? '' : 'dim'} ${n.db ? 'database' : ''} ${state ? `is-${state}` : ''}`}
+				{@const hit = hits.get(n.id)!}
 				{#snippet body()}
+					<!-- One stable target per node: mark + both label lines, no gaps to fall through. -->
+					<rect class="map-hit" x={hit.x} y={hit.y} width={hit.w} height={hit.h} rx="10" />
 					<circle class="map-halo" cx={p.x} cy={p.y} r={22} />
 					{#if n.db}
 						<rect class="map-mark" x={p.x - 10} y={p.y - 10} width={20} height={20} rx={3} />
