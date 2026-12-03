@@ -1,0 +1,180 @@
+/* MIC3 Transition Atlas v0.1 — proposed tokens, not imported into the app.
+   Scope a preview/integrated surface with .mic3-atlas.
+   Add data-theme="dark" or .mic3-atlas-night to the same element for dark mode. */
+.mic3-atlas {
+	color-scheme: light;
+	--atlas-paper: #f5f4ee;
+	--atlas-surface: #ffffff;
+	--atlas-quiet: #ecefe7;
+	--atlas-ink: #172b2a;
+	--atlas-muted: #596b66;
+	--atlas-teal: #00665c;
+	--atlas-citron: #d8ed8a;
+	--atlas-night: #102d2b;
+	--atlas-divider: #d6ddd3;
+	--atlas-control: #71847c;
+	--atlas-error: #b53c35;
+	--atlas-error-surface: #fcebe7;
+	--atlas-warning: #825600;
+	--atlas-warning-surface: #fff2cf;
+	--atlas-success: #246542;
+	--atlas-success-surface: #e4f1e6;
+	--atlas-focus: #00665c;
+
+	/* shadcn semantic aliases */
+	--background: var(--atlas-paper);
+	--foreground: var(--atlas-ink);
+	--card: var(--atlas-surface);
+	--card-foreground: var(--atlas-ink);
+	--popover: var(--atlas-surface);
+	--popover-foreground: var(--atlas-ink);
+	--primary: var(--atlas-teal);
+	--primary-foreground: #ffffff;
+	--secondary: var(--atlas-quiet);
+	--secondary-foreground: var(--atlas-ink);
+	--muted: var(--atlas-quiet);
+	--muted-foreground: var(--atlas-muted);
+	--accent: #e1eee4;
+	--accent-foreground: var(--atlas-teal);
+	--destructive: var(--atlas-error);
+	--border: var(--atlas-divider);
+	--input: var(--atlas-control);
+	--ring: var(--atlas-focus);
+	--sidebar: #eef0e8;
+	--sidebar-foreground: var(--atlas-ink);
+	--sidebar-primary: var(--atlas-teal);
+	--sidebar-primary-foreground: #ffffff;
+	--sidebar-accent: #e1eee4;
+	--sidebar-accent-foreground: var(--atlas-teal);
+	--sidebar-border: var(--atlas-divider);
+	--sidebar-ring: var(--atlas-focus);
+
+	/* Scenario identity is stable; pair series with labels/dashes. */
+	--chart-baseline: #687a76;
+	--chart-1: #00665c;
+	--chart-2: #8c4e80;
+	--chart-3: #9a5c22;
+	--chart-4: #365f9b;
+	--chart-5: #77702e;
+	--chart-6: #a44446;
+
+	--atlas-font-sans: 'Manrope', system-ui, sans-serif;
+	--atlas-font-editorial: 'Newsreader', Georgia, serif;
+	--atlas-font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+	--atlas-text-meta: 0.75rem;
+	--atlas-text-ui: 0.875rem;
+	--atlas-text-body: 1.125rem;
+	--atlas-text-panel: 1.25rem;
+	--atlas-text-page: 2rem;
+	--atlas-text-section: clamp(2rem, 3.4vw, 3rem);
+	--atlas-text-display: clamp(2.75rem, 6.2vw, 5.5rem);
+	--atlas-leading-meta: 1.5;
+	--atlas-leading-ui: 1.5;
+	--atlas-leading-body: 1.61;
+	--atlas-leading-panel: 1.4;
+	--atlas-leading-page: 1.25;
+	--atlas-leading-section: 1.125;
+	--atlas-leading-display: 1.025;
+	--atlas-tracking-display: -0.055em;
+
+	--atlas-space-1: 0.25rem;
+	--atlas-space-2: 0.5rem;
+	--atlas-space-3: 0.75rem;
+	--atlas-space-4: 1rem;
+	--atlas-space-6: 1.5rem;
+	--atlas-space-8: 2rem;
+	--atlas-space-12: 3rem;
+	--atlas-space-16: 4rem;
+	--atlas-space-24: 6rem;
+	--atlas-space-32: 8rem;
+
+	--atlas-radius-tag: 0.25rem;
+	--atlas-radius-control: 0.5rem;
+	--atlas-radius-card: 0.75rem;
+	--atlas-radius-dialog: 1rem;
+	--atlas-radius-pill: 999px;
+	--radius: var(--atlas-radius-card);
+	/* Explicit values avoid proportional radius drift in the starter theme. */
+	--radius-sm: var(--atlas-radius-tag);
+	--radius-md: var(--atlas-radius-control);
+	--radius-lg: var(--atlas-radius-card);
+	--radius-xl: var(--atlas-radius-dialog);
+	--radius-2xl: var(--atlas-radius-dialog);
+	--radius-3xl: var(--atlas-radius-dialog);
+	--radius-4xl: var(--atlas-radius-dialog);
+
+	--atlas-max-width: 90rem;
+	--atlas-reading-width: 65ch;
+	--atlas-sidebar-width: 14rem;
+	--atlas-inspector-width: 20rem;
+	--atlas-control-height: 2.5rem;
+	--atlas-touch-height: 2.75rem;
+	--atlas-gutter: 1.5rem;
+	--atlas-page-padding: clamp(1.25rem, 4.45vw, 4rem);
+	--atlas-border-width: 1px;
+	--atlas-focus-width: 2px;
+	--atlas-focus-offset: 3px;
+	--atlas-shadow-popover: 0 8px 24px rgb(16 45 43 / 8%);
+	--atlas-shadow-dialog: 0 20px 64px rgb(16 45 43 / 16%);
+	--atlas-layer-base: 0;
+	--atlas-layer-sticky: 20;
+	--atlas-layer-popover: 40;
+	--atlas-layer-dialog: 60;
+	--atlas-layer-toast: 80;
+
+	--atlas-motion-fast: 120ms;
+	--atlas-motion-small: 180ms;
+	--atlas-motion-panel: 240ms;
+	--atlas-motion-reveal: 600ms;
+	--atlas-motion-stagger: 60ms;
+	--atlas-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+	--atlas-ease-fast: cubic-bezier(0.2, 0, 0, 1);
+}
+
+.mic3-atlas[data-theme='dark'],
+.mic3-atlas.mic3-atlas-night {
+	color-scheme: dark;
+	--atlas-paper: #102d2b;
+	--atlas-surface: #183633;
+	--atlas-quiet: #23443e;
+	--atlas-ink: #f0f4e9;
+	--atlas-muted: #a8beb4;
+	--atlas-teal: #90d4bf;
+	--atlas-divider: #39574f;
+	--atlas-control: #7e9c90;
+	--atlas-error: #ffb4a9;
+	--atlas-error-surface: #4e2827;
+	--atlas-warning: #e6c16e;
+	--atlas-warning-surface: #40371d;
+	--atlas-success: #9fd5b0;
+	--atlas-success-surface: #254434;
+	--atlas-focus: #d8ed8a;
+	--primary: var(--atlas-citron);
+	--primary-foreground: #102d2b;
+	--accent: #294c42;
+	--accent-foreground: #d8ed8a;
+	--sidebar: #0d2523;
+	--sidebar-primary: var(--atlas-citron);
+	--sidebar-primary-foreground: #102d2b;
+	--sidebar-accent: #294c42;
+	--sidebar-accent-foreground: #d8ed8a;
+	--chart-baseline: #a8beb4;
+	--chart-1: #90d4bf;
+	--chart-2: #d9a6ce;
+	--chart-3: #e9b17a;
+	--chart-4: #94b6ed;
+	--chart-5: #d8d080;
+	--chart-6: #ee9b9c;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.mic3-atlas {
+		--atlas-motion-fast: 0ms;
+		--atlas-motion-small: 0ms;
+		--atlas-motion-panel: 0ms;
+		--atlas-motion-reveal: 0ms;
+		--atlas-motion-stagger: 0ms;
+	}
+}
+/* Components must also bypass JS scroll pinning and nonessential transforms.
+   Reduced duration tokens alone do not disable JavaScript animation. */
