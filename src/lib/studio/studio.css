@@ -1,0 +1,154 @@
+/*
+ * Studio — the dark tool theme (docs/ui-consistency.md). Scoped to `.studio`, so the
+ * site's Atlas theme is untouched. Every Studio primitive reads these tokens only.
+ */
+.studio {
+	--st-bg: #1a1a1a;
+	--st-panel: #212121;
+	--st-raised: #2a2a2a;
+	--st-hover: #2e2e2e;
+	--st-border: #303030;
+	--st-border-strong: #3d3d3d;
+	--st-text: #e6e3de;
+	--st-muted: #9a958d;
+	--st-faint: #64605a;
+	--st-accent: #d6a25a;
+	--st-accent-hover: #e2b16b;
+	--st-accent-ink: #1a1a1a;
+	--st-accent-soft: rgb(214 162 90 / 14%);
+	--st-accent-line: rgb(214 162 90 / 45%);
+	--st-danger: #e0705f;
+	--st-warning: #d9a441;
+	--st-success: #7bbf8e;
+
+	--st-font: 'Manrope Variable', system-ui, sans-serif;
+	--st-mono: 'IBM Plex Mono', ui-monospace, monospace;
+	--st-text-xs: 10px;
+	--st-text-sm: 11px;
+	--st-text-md: 12px;
+	--st-text-lg: 13px;
+
+	--st-radius-sm: 4px;
+	--st-radius: 6px;
+	--st-row: 28px;
+	--st-bar: 40px;
+	--st-fast: 120ms;
+
+	font-family: var(--st-font);
+	font-size: var(--st-text-md);
+	color: var(--st-text);
+	background: var(--st-bg);
+	color-scheme: dark;
+}
+
+.studio *:focus-visible {
+	outline: 2px solid var(--st-accent);
+	outline-offset: 2px;
+}
+
+/* Scrollbars: thin, rounded, no track (rule 5). */
+.studio,
+.studio * {
+	scrollbar-width: thin;
+	scrollbar-color: #444 transparent;
+}
+.studio ::-webkit-scrollbar {
+	width: 8px;
+	height: 8px;
+}
+.studio ::-webkit-scrollbar-track,
+.studio ::-webkit-scrollbar-corner {
+	background: transparent;
+}
+.studio ::-webkit-scrollbar-thumb {
+	border: 2px solid transparent;
+	border-radius: 999px;
+	background: #444 padding-box;
+}
+.studio ::-webkit-scrollbar-thumb:hover {
+	background: #5a5a5a padding-box;
+}
+
+/* Native form controls, one look (rule 2). */
+.studio .st-input {
+	width: 100%;
+	min-width: 0;
+	height: var(--st-row);
+	padding: 0 8px;
+	border: 1px solid var(--st-border-strong);
+	border-radius: var(--st-radius-sm);
+	background: var(--st-raised);
+	font: inherit;
+	font-size: var(--st-text-md);
+	color: var(--st-text);
+}
+.studio .st-input:hover {
+	border-color: #4a4a4a;
+}
+.studio .st-input:focus {
+	outline: none;
+	border-color: var(--st-accent-line);
+}
+.studio select.st-input {
+	appearance: none;
+	padding-right: 24px;
+	background-image:
+		linear-gradient(45deg, transparent 50%, var(--st-muted) 50%),
+		linear-gradient(135deg, var(--st-muted) 50%, transparent 50%);
+	background-position:
+		calc(100% - 13px) 12px,
+		calc(100% - 9px) 12px;
+	background-size: 4px 4px;
+	background-repeat: no-repeat;
+}
+.studio select.st-input option {
+	background: var(--st-panel);
+	color: var(--st-text);
+}
+.studio textarea.st-input {
+	height: auto;
+	padding: 6px 8px;
+	font-family: var(--st-mono);
+	font-size: var(--st-text-sm);
+	line-height: 1.5;
+	resize: none;
+}
+.studio .st-mono {
+	font-family: var(--st-mono);
+}
+.studio .st-hint {
+	margin: 0;
+	font-size: var(--st-text-sm);
+	line-height: 1.5;
+	color: var(--st-muted);
+}
+
+/* Dropdown menus rendered in a portal (outside .studio) opt in with this class. */
+.st-menu {
+	--st-panel: #212121;
+	--st-border-strong: #3d3d3d;
+	--st-text: #e6e3de;
+	--st-muted: #9a958d;
+	--st-accent-soft: rgb(214 162 90 / 14%);
+	border-color: var(--st-border-strong) !important;
+	background: var(--st-panel) !important;
+	color: var(--st-text) !important;
+	font-family: 'Manrope Variable', system-ui, sans-serif;
+	font-size: 12px;
+}
+.st-menu [data-slot='dropdown-menu-item'] {
+	color: var(--st-text);
+}
+.st-menu [data-slot='dropdown-menu-item'][data-highlighted] {
+	background: var(--st-accent-soft) !important;
+	color: #fff !important;
+}
+.st-menu [data-slot='dropdown-menu-label'] {
+	color: var(--st-muted);
+	font-size: 10px;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+}
+.st-menu [data-slot='dropdown-menu-separator'] {
+	background: var(--st-border-strong);
+}

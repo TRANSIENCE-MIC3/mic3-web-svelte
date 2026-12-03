@@ -4,7 +4,9 @@
 	const links = [
 		{ href: '/', label: 'Explore' },
 		{ href: '/models', label: 'Models' },
-		{ href: '/workflows', label: 'Workflows' }
+		{ href: '/workflows', label: 'Workflows' },
+		{ href: '/showcase', label: 'Showcase' },
+		{ href: '/maker', label: 'Maker' }
 	];
 
 	const current = (href: string) =>

@@ -616,6 +616,17 @@ a.map-node:focus-visible .map-halo {
 	stroke-width: 2;
 }
 
+/* Hit areas: invisible, but they catch the pointer for the whole node (mark + labels). */
+.map-hit {
+	fill: transparent;
+	stroke: none;
+	pointer-events: none;
+}
+a.map-node .map-hit,
+g.map-node.selectable .map-hit {
+	pointer-events: all;
+}
+
 /* Selectable nodes (AtlasMap `onselect`): same affordances as linked nodes. */
 g.map-node.selectable {
 	cursor: pointer;

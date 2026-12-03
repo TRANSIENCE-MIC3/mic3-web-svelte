@@ -40,7 +40,8 @@ and the dev port is still 3000.
 | Landing with the three.js scroll hero                   | Replaced by a static, full-width model map; selecting a model swaps the intro copy for its question and exchanges (`Hero.svelte`) |
 | Model catalogue and detail (URL filters, hash tabs)     | `src/routes/models/**`                                                                                                            |
 | Workflow replay (visitors) / run console (signed in)    | `src/routes/workflows`, `WorkflowWorkspace.svelte`, `RunConsole.svelte`                                                           |
-| Results explorer, About section                         | Removed for now. The chart engine and fixture adapter stay in `src/lib/charts`                                                    |
+| Results explorer, About section                         | Removed for now                                                                                                                   |
+| (new)                                                   | IAMC chart engine (`src/lib/charts`): gallery at `/showcase`, full-screen maker at `/maker`                                       |
 | Auth.js Keycloak, refresh rotation, federated logout    | `hooks.server.ts`, `src/lib/server/*`, `src/routes/api/auth/*`                                                                    |
 | BFF proxy `/api/mic3/*` (including SSE)                 | `src/routes/api/mic3/[...path]/+server.ts`                                                                                        |
 | Dashboard (`/users/me`), sign-in, auth-error, `/health` | same paths                                                                                                                        |
@@ -56,4 +57,4 @@ npm run dev | build | preview | check | lint | test
 
 - CI/CD workflows and OKD templates have not been copied from mic3-web (the Dockerfile is updated).
 - Sign-in has not been tested end to end against a live Keycloak realm.
-- The chart engine is at phase 0 of 6 (see the plan).
+- Chart engine next steps (API adapter, golden migration test, poster export, boards): see the plan.
